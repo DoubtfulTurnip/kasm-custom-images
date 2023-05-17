@@ -38,8 +38,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/list/*
 #Startup-Script
 ENV START_SCRIPT Custom_Images_Kasm/LogonTracer-Kasm/
-COPY $START_SCRIPT/startup.sh $STARTUPDIR/startup.sh
-RUN echo "sh /dockerstartup/startup.sh" > $STARTUPDIR/custom_startup.sh \
+COPY $START_SCRIPT/startup_desktopapp.sh $STARTUPDIR/startup_desktopapp.sh
+RUN echo "sh /dockerstartup/startup_desktopapp.sh" > $STARTUPDIR/custom_startup.sh \
 && chown 1000:0 $STARTUPDIR/custom_startup.sh \
 && chmod +x $STARTUPDIR/custom_startup.sh 
 
