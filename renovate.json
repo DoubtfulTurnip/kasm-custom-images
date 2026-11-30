@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>DoubtfulTurnip/.github:renovate-config"
+  ],
+  "packageRules": [
+    {
+      "matchPackageNames": [
+        "pandas"
+      ],
+      "allowedVersions": "<3.0.0"
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
+    },
+    {
+      "matchFileNames": [
+        "SocialAnalyzer-Kasm/app.Dockerfile"
+      ],
+      "automerge": false
+    }
+  ]
+}
