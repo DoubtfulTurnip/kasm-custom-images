@@ -8,12 +8,12 @@ echo "[*] Launching Streamlit app..."
 cd /app
 source /app/venv/bin/activate
 # Start via Streamlit CLI so proper server context is created
-streamlit run app.py --server.address 0.0.0.0 --server.port 5000 --server.headless true &
+streamlit run app.py --server.address 127.0.0.1 --server.port 5000 --server.headless true &
 
 # Wait for Streamlit to respond
 echo "[*] Waiting for Streamlit to become responsive..."
 for i in {1..20}; do
-    if curl -s http://localhost:5000 > /dev/null; then
+    if curl -s http://127.0.0.1:5000 > /dev/null; then
         echo "[+] Streamlit is ready"
         break
     fi
@@ -22,4 +22,4 @@ for i in {1..20}; do
 done
 
 echo "[*] Opening in Chrome..."
-google-chrome --no-sandbox --disable-dev-shm-usage --start-maximized http://localhost:5000 &
+google-chrome --no-sandbox --disable-dev-shm-usage --start-maximized http://127.0.0.1:5000 &
