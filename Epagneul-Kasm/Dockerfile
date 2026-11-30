@@ -1,5 +1,5 @@
-# syntax=docker/dockerfile:1
-FROM kasmweb/ubuntu-noble-dind:1.19.0-rolling-daily
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+FROM kasmweb/ubuntu-noble-dind:1.19.0-rolling-daily@sha256:ce6482ac9460e97174c7f0d4f0bcbdd91365cc7fa40d2281199e20d1e6dc2fc9
 
 USER root
 

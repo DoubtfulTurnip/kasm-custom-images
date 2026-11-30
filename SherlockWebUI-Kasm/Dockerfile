@@ -1,4 +1,4 @@
-FROM kasmweb/ubuntu-noble-desktop:1.19.0-rolling-daily
+FROM kasmweb/ubuntu-noble-desktop:1.19.0-rolling-daily@sha256:9f729c51a0f5178b00289845970c589bf4068368af331a8f2be26d0dd1e1e345
 
 USER root
 

@@ -1,4 +1,4 @@
-FROM kasmweb/firefox:1.19.0-rolling-daily
+FROM kasmweb/firefox:1.19.0-rolling-daily@sha256:0269774f80cc204c33a67520def6a5a36e180d01ca41fbce0540a30c63a69883
 
 USER root
 

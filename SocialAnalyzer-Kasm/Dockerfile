@@ -1,4 +1,4 @@
-FROM kasmweb/ubuntu-noble-dind:1.19.0-rolling-daily
+FROM kasmweb/ubuntu-noble-dind:1.19.0-rolling-daily@sha256:ce6482ac9460e97174c7f0d4f0bcbdd91365cc7fa40d2281199e20d1e6dc2fc9
 
 USER root
 
