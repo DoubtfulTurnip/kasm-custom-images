@@ -1,0 +1,29 @@
+name: Security advisory baseline
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+  push:
+    branches: ["main"]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-advisory-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code-scan:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: DoubtfulTurnip/.github/.github/workflows/code-scan.yml@787c89cbaf96a5867c5a02e2f333145384aedb5c
+    with:
+      fail-on-scanner-error: false

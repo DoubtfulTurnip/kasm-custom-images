@@ -1,0 +1,29 @@
+name: Dependency advisory review
+
+on:
+  pull_request:
+    paths:
+      - '**/package-lock.json'
+      - '**/npm-shrinkwrap.json'
+      - '**/pnpm-lock.yaml'
+      - '**/yarn.lock'
+      - '**/Gemfile.lock'
+      - '**/go.mod'
+      - '**/Cargo.lock'
+      - '**/composer.lock'
+      - '**/uv.lock'
+      - '**/poetry.lock'
+      - '**/Pipfile.lock'
+      - '**/requirements.txt'
+      - '.github/workflows/dependency-advisories.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-advisory-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    uses: DoubtfulTurnip/.github/.github/workflows/dependency-advisories.yml@787c89cbaf96a5867c5a02e2f333145384aedb5c
