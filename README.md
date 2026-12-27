@@ -51,6 +51,8 @@ Social Analyzer also has a separate [application Dockerfile](SocialAnalyzer-Kasm
 
 The build workflows target Linux amd64 and publish the Kasm compatibility tag `1.19.0` and `latest`. These tags can change over time; pin an image digest for reproducible deployments. Upstream versions or source revisions are defined by the Dockerfiles and requirements files. Scheduled upstream-version checks and per-workspace builds are available under [Actions](https://github.com/DoubtfulTurnip/kasm-custom-images/actions); inspect their results before deploying new images.
 
+For deliberate source releases and OCI image versioning, see the [release checklist](RELEASING.md).
+
 ## Security and licensing
 
 Use these tools only for authorised investigations. BloodHound, Epagneul, Slasher and Social Analyzer use Docker-in-Docker and the companion registry requests privileged containers; assess the risk and use isolated, trusted workspace hosts. Some tools contact external services; review what data is transmitted, the service terms and required API access. Never publish sensitive findings or credentials in issues.
