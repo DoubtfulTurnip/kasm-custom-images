@@ -31,6 +31,9 @@ Built on `kasmweb/ubuntu-noble-desktop:1.19.0-rolling-daily`
 
 ## Attribution and Licensing
 
-- **Hayabusa** by Yamato Security — [AGPL-3.0](https://github.com/Yamato-Security/hayabusa/blob/main/LICENSE) — source: https://github.com/Yamato-Security/hayabusa
-- **Takajō** by Yamato Security — [AGPL-3.0](https://github.com/Yamato-Security/takajo/blob/main/LICENSE) — source: https://github.com/Yamato-Security/takajo
-- **Chainsaw** by WithSecure Labs — [GPL-3.0](https://github.com/WithSecureLabs/chainsaw/blob/master/LICENSE) — source: https://github.com/WithSecureLabs/chainsaw
+- **Hayabusa** by Yamato Security — [Reciprocal Public License 1.5 (RPL-1.5)](https://github.com/Yamato-Security/hayabusa/blob/v4.6.1/LICENSE.txt) — source: https://github.com/Yamato-Security/hayabusa
+- **Takajō** by Yamato Security — [AGPL-3.0](https://github.com/Yamato-Security/takajo/blob/v2.17.0/LICENSE.txt) — source: https://github.com/Yamato-Security/takajo
+- **Chainsaw** by WithSecure Labs — [GPL-3.0](https://github.com/WithSecureOpenSource/chainsaw/blob/v2.16.5/LICENCE) — source: https://github.com/WithSecureLabs/chainsaw
+- **Hayabusa rules** by Yamato Security and individual rule authors — [Detection Rule License 1.1](https://github.com/Yamato-Security/hayabusa-rules/blob/259081afba55d11a2d121dc86116243a46781051/LICENSE.md) at the reviewed upstream revision — source: https://github.com/Yamato-Security/hayabusa-rules
+
+The pinned tool versions were reviewed on 28 December 2026. Rules and other components may carry separate terms; retain original author fields and notices. Refer to the exact upstream versions and applicable licence terms when redistributing images.
