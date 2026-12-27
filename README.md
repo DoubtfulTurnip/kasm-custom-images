@@ -1,81 +1,69 @@
 # Custom Kasm Workspace Images
 
-Custom [Kasm](https://www.kasmweb.com/) workspace containers for open-source cybersecurity tools, automatically rebuilt when upstream projects release new versions.
+[![CI](https://github.com/DoubtfulTurnip/kasm-custom-images/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DoubtfulTurnip/kasm-custom-images/actions/workflows/ci.yml) [![Upstream versions](https://github.com/DoubtfulTurnip/kasm-custom-images/actions/workflows/check-versions.yml/badge.svg?branch=main)](https://github.com/DoubtfulTurnip/kasm-custom-images/actions/workflows/check-versions.yml) [![Kasm 1.19.x](https://img.shields.io/badge/Kasm-1.19.x-blue)](https://doubtfulturnip.github.io/doubtfulturnip-kasm-registry/)
 
-Images are published to the [GitHub Container Registry](https://github.com/DoubtfulTurnip?tab=packages).
+Browser-accessible Kasm workspaces for security research, investigations and digital forensics. Images are built from the Dockerfiles here and published to [GitHub Container Registry](https://github.com/DoubtfulTurnip?tab=packages).
 
-## Adding the Registry
+**[Quick start](#quick-start) · [Workspaces](#workspaces) · [Building from source](#building-from-source) · [Updates and versions](#updates-and-versions) · [Security and licensing](#security-and-licensing)**
 
-Add the DoubtfulTurnip 3rd party registry to your Kasm instance — see [Kasm's registry documentation](https://kasmweb.com/docs/develop/guide/workspace_registry.html).
+## Quick start
 
-Registry URL: `https://doubtfulturnip.github.io/doubtfulturnip-kasm-registry/`
+Requirements: Kasm Workspaces 1.19.x, an amd64 host and administrator access to add a registry.
+
+1. In Kasm, open **Admin → Workspaces → Workspaces Registry**.
+2. Select **Add new**, enter the registry URL below and add the registry.
+3. Select a workspace, then install and launch it in your Kasm instance.
+
+```text
+https://doubtfulturnip.github.io/doubtfulturnip-kasm-registry/
+```
+
+See [the companion registry](https://github.com/DoubtfulTurnip/doubtfulturnip-kasm-registry) and [Kasm's registry documentation](https://kasmweb.com/docs/develop/guide/workspace_registry.html).
 
 ## Workspaces
 
-### [TruffleHog](https://github.com/trufflesecurity/trufflehog)
-Secrets scanning tool with a custom Streamlit web interface for running scans without the command line.
-Image: `ghcr.io/doubtfulturnip/trufflehog-kasm:latest`
-License: [AGPL-3.0](https://github.com/trufflesecurity/trufflehog/blob/main/LICENSE)
+| Workspace | Purpose | Image name |
+| --- | --- | --- |
+| [BloodHound CE](BloodHound-Kasm/) | Active Directory and Azure attack-path analysis | `bloodhound-kasm` |
+| [Epagneul](Epagneul-Kasm/) | Graphical Windows event-log analysis | `epagneul-kasm` |
+| [Sherlock](SherlockWebUI-Kasm/) | Username research using a Streamlit interface | `sherlockwebui-kasm` |
+| [Slasher](Slasher-Kasm/) | Bulk VirusTotal IOC lookups and filtering | `slasher-kasm` |
+| [Social Analyzer](SocialAnalyzer-Kasm/) | Online-profile research; separate application image | `socialanalyzer-kasm` |
+| [Takajō](Takajo-Kasm/) | Windows EVTX forensics with Hayabusa, Takajō and Chainsaw | `takajo-kasm` |
+| [TruffleHog](Trufflehog-Kasm/) | Secrets scanning via a Streamlit interface | `trufflehog-kasm` |
+| [Web-Check](Webcheck-Kasm/) | Website infrastructure and security information | `webcheck-kasm` |
 
----
+All image names use the `ghcr.io/doubtfulturnip/` namespace.
 
-### [SherlockWebUI](https://github.com/sherlock-project/sherlock)
-Hunt down social media accounts by username across social networks, wrapped in a Streamlit web interface.
-Image: `ghcr.io/doubtfulturnip/sherlockwebui-kasm:latest`
-License: [MIT](https://github.com/sherlock-project/sherlock/blob/master/LICENSE)
+## Building from source
 
----
-
-### [SocialAnalyzer](https://github.com/qeeqbox/social-analyzer)
-API, CLI and web application for analysing and finding a person's profile across social media.
-Image: `ghcr.io/doubtfulturnip/socialanalyzer-kasm:latest`
-License: [AGPL-3.0](https://github.com/qeeqbox/social-analyzer/blob/main/LICENSE)
-
----
-
-### [Takajo](https://github.com/Yamato-Security/takajo)
-EVTX analysis workspace combining Hayabusa (timeline generation), Takajō (post-processing), and Chainsaw (Sigma-based threat hunting).
-
-- [Hayabusa](https://github.com/Yamato-Security/hayabusa) — [AGPL-3.0](https://github.com/Yamato-Security/hayabusa/blob/main/LICENSE)
-- [Takajō](https://github.com/Yamato-Security/takajo) — [AGPL-3.0](https://github.com/Yamato-Security/takajo/blob/main/LICENSE)
-- [Chainsaw](https://github.com/WithSecureLabs/chainsaw) — [GPL-3.0](https://github.com/WithSecureLabs/chainsaw/blob/master/LICENSE)
-
-Image: `ghcr.io/doubtfulturnip/takajo-kasm:latest`
-
----
-
-### [Webcheck](https://github.com/Lissy93/web-check)
-Comprehensive OSINT tool for analysing any website.
-Image: `ghcr.io/doubtfulturnip/webcheck-kasm:latest`
-License: [MIT](https://github.com/Lissy93/web-check/blob/master/LICENSE)
-
----
-
-### [BloodHound CE](https://github.com/SpecterOps/BloodHound)
-Active Directory and Azure attack path analysis tool.
-Image: `ghcr.io/doubtfulturnip/bloodhound-kasm:latest`
-License: [Apache-2.0](https://github.com/SpecterOps/BloodHound/blob/main/LICENSE)
-
----
-
-### [Epagneul](https://github.com/jurelou/epagneul)
-Windows event log visualisation and analysis tool.
-Image: `ghcr.io/doubtfulturnip/epagneul-kasm:latest`
-Note: Epagneul does not currently carry a license in its repository.
-
----
-
-### [Slasher](https://github.com/hexastrike/slasher)
-Web application vulnerability scanner.
-Image: `ghcr.io/doubtfulturnip/slasher-kasm:latest`
-License: [MIT](https://github.com/hexastrike/slasher/blob/main/LICENSE)
-
----
-
-## Building from Source
+Docker with BuildKit and build access to the upstream images and dependencies is required. For example, from the repository root:
 
 ```bash
-docker build -t <image-name>:latest ./<Workspace-Dir>
+docker build -t sherlockwebui-kasm:local ./SherlockWebUI-Kasm
 ```
 
-See [Kasm's custom image documentation](https://www.kasmweb.com/docs/latest/how_to/building_images.html) for deployment instructions.
+Social Analyzer also has a separate [application Dockerfile](SocialAnalyzer-Kasm/app.Dockerfile). Consult the workspace-specific README and [Kasm custom image documentation](https://www.kasmweb.com/docs/latest/how_to/building_images.html) before deploying.
+
+## Updates and versions
+
+The build workflows target Linux amd64 and publish the Kasm compatibility tag `1.19.0` and `latest`. These tags can change over time; pin an image digest for reproducible deployments. Upstream versions or source revisions are defined by the Dockerfiles and requirements files. Scheduled upstream-version checks and per-workspace builds are available under [Actions](https://github.com/DoubtfulTurnip/kasm-custom-images/actions); inspect their results before deploying new images.
+
+## Security and licensing
+
+Use these tools only for authorised investigations. BloodHound, Epagneul, Slasher and Social Analyzer use Docker-in-Docker and the companion registry requests privileged containers; assess the risk and use isolated, trusted workspace hosts. Some tools contact external services; review what data is transmitted, the service terms and required API access. Never publish sensitive findings or credentials in issues.
+
+| Upstream project | Licence information |
+| --- | --- |
+| [BloodHound CE](https://github.com/SpecterOps/BloodHound) | [Apache-2.0](https://github.com/SpecterOps/BloodHound/blob/main/LICENSE) |
+| [Epagneul](https://github.com/jurelou/epagneul) | No licence declared in the upstream repository according to existing project documentation; verify permission before redistribution. |
+| [Sherlock](https://github.com/sherlock-project/sherlock) | [MIT](https://github.com/sherlock-project/sherlock/blob/master/LICENSE) |
+| [Slasher](https://github.com/hexastrike/slasher) | [MIT](https://github.com/hexastrike/slasher/blob/main/LICENSE) |
+| [Social Analyzer](https://github.com/qeeqbox/social-analyzer) | [AGPL-3.0](https://github.com/qeeqbox/social-analyzer/blob/main/LICENSE) |
+| [Hayabusa](https://github.com/Yamato-Security/hayabusa) | [AGPL-3.0](https://github.com/Yamato-Security/hayabusa/blob/main/LICENSE) |
+| [Takajō](https://github.com/Yamato-Security/takajo) | [AGPL-3.0](https://github.com/Yamato-Security/takajo/blob/main/LICENSE) |
+| [Chainsaw](https://github.com/WithSecureLabs/chainsaw) | [GPL-3.0](https://github.com/WithSecureLabs/chainsaw/blob/master/LICENSE) |
+| [TruffleHog](https://github.com/trufflesecurity/trufflehog) | [AGPL-3.0](https://github.com/trufflesecurity/trufflehog/blob/main/LICENSE) |
+| [Web-Check](https://github.com/Lissy93/web-check) | [MIT](https://github.com/Lissy93/web-check/blob/master/LICENSE) |
+
+Upstream software retains its own notices and licence requirements. No repository-wide licence is declared for this packaging project. Consult the applicable terms before redistribution; upstream source links alone do not necessarily satisfy all obligations.
