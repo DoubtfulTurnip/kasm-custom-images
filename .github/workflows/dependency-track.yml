@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
   pull_request:
   push:
-    branches:
-      - main
     tags:
       - "v*"
 
@@ -18,7 +16,9 @@ concurrency:
 
 jobs:
   dependency-track:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+      ((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && startsWith(github.ref, 'refs/tags/v'))
     uses: DoubtfulTurnip/.github/.github/workflows/dependency-track-sbom.yml@15c83e651a6a6386c422066c362abd43fb40bc1e # main
     secrets:
       dependencytrack-api-key: ${{ secrets.DEPENDENCYTRACK_API_KEY }}
