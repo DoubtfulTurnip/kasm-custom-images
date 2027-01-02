@@ -19,4 +19,4 @@ jobs:
     if: >-
       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
       ((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && startsWith(github.ref, 'refs/tags/v'))
-    uses: DoubtfulTurnip/.github/.github/workflows/dependency-track-sbom.yml@6733875898b687b477132800ada52fd1a384661a # main
+    uses: DoubtfulTurnip/.github/.github/workflows/dependency-track-sbom.yml@60445ba940d6380d370bab68f84513b41a12eef1 # main
