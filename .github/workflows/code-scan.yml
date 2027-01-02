@@ -16,4 +16,4 @@ concurrency:
 
 jobs:
   code-scan:
-    uses: DoubtfulTurnip/.github/.github/workflows/code-scan.yml@6733875898b687b477132800ada52fd1a384661a # main
+    uses: DoubtfulTurnip/.github/.github/workflows/code-scan.yml@60445ba940d6380d370bab68f84513b41a12eef1 # main
